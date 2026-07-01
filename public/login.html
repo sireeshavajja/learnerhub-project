@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login | LearnHub</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f4f7fb;
+}
+
+.container{
+    width:380px;
+    margin:60px auto;
+    background:#fff;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+}
+
+h1{
+    text-align:center;
+    color:#2c3e50;
+}
+
+p{
+    text-align:center;
+    color:#666;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:16px;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    margin-top:20px;
+    padding:12px;
+    background:#28a745;
+    color:#fff;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:17px;
+}
+
+button:hover{
+    background:#218838;
+}
+
+a{
+    color:#007bff;
+    text-decoration:none;
+}
+
+#message{
+    margin-top:15px;
+    text-align:center;
+    font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Welcome Back 👋</h1>
+
+<p>Login to continue your learning journey.</p>
+
+<form id="loginForm">
+
+<input
+type="email"
+id="email"
+placeholder="Email Address"
+required>
+
+<input
+type="password"
+id="password"
+placeholder="Password"
+required>
+<div style="text-align:right; margin-top:8px;">
+    <a href="forgot.html" style="
+        color:#007bff;
+        text-decoration:none;
+        font-size:14px;
+    ">
+        Forgot Password?
+    </a>
+</div>
+
+<button type="submit">
+🔐 Login
+</button>
+
+</form>
+
+<p id="message"></p>
+
+<p>
+Don't have an account?
+<a href="register.html">
+Register Here
+</a>
+</p>
+
+</div>
+
+<script>
+
+const form=document.getElementById("loginForm");
+
+form.addEventListener("submit",async(e)=>{
+
+e.preventDefault();
+
+const email=document.getElementById("email").value.trim();
+
+const password=document.getElementById("password").value.trim();
+
+const message=document.getElementById("message");
+
+try{
+
+const res=await fetch("http://localhost:3000/api/auth/login",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+email,
+password
+})
+
+});
+
+const data=await res.json();
+
+if(data.success){
+
+    localStorage.setItem("token", data.token);
+    localStorage.setItem("studentName", data.user.name);
+
+    window.location = "dashboard.html";
+}
+
+else{
+
+message.style.color="red";
+message.innerHTML=data.message;
+
+}
+
+}
+catch(err){
+
+message.style.color="red";
+message.innerHTML="Server Error";
+
+console.log(err);
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

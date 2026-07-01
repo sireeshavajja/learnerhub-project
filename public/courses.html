@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Courses | LearnHub</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+<div class="logo">
+
+🎓 LearnHub
+
+</div>
+
+<ul>
+
+<li><a href="index.html">Home</a></li>
+
+<li><a href="dashboard.html">Dashboard</a></li>
+
+<li><a href="progress.html">Progress</a></li>
+
+<li><a href="#" onclick="logout()">Logout</a></li>
+
+</ul>
+
+</nav><br>
+<br>
+<br>
+<h1 class="section-title"><br>
+    <br>
+
+Explore Our Courses
+
+</h1>
+
+<p class="subtitle">
+
+Choose a course and begin your learning journey.
+
+</p>
+
+<!-- SEARCH -->
+
+<div class="search-box">
+
+<input
+type="text"
+id="searchInput"
+placeholder="🔍 Search Courses..."
+onkeyup="searchCourses()">
+
+</div>
+
+<!-- CATEGORY -->
+
+<div class="category">
+
+<button onclick="filterCourses('all')">All</button>
+
+<button onclick="filterCourses('beginner')">Beginner</button>
+
+<button onclick="filterCourses('intermediate')">Intermediate</button>
+
+<button onclick="filterCourses('advanced')">Advanced</button>
+
+</div>
+
+<!-- COURSES -->
+
+<div class="course-grid" id="courseGrid">
+
+<div class="course-card beginner">
+
+<div class="icon">📱</div>
+
+<h2>Mobile Application Development</h2>
+
+<p>Beginner </p>
+
+<p>⭐⭐⭐⭐⭐</p>
+
+<button onclick="startCourse('mobile')">
+
+Start Course
+
+</button>
+
+</div>
+
+<div class="course-card intermediate">
+
+<div class="icon">☁️</div>
+
+<h2>AWS Cloud</h2>
+
+<p>Intermediate </p>
+
+<p>⭐⭐⭐⭐⭐</p>
+
+<button onclick="startCourse('aws')">
+
+Start Course
+
+</button>
+
+</div>
+<div class="course-card intermediate">
+
+<div class="icon">🤖</div>
+
+<h2>Machine Learning</h2>
+
+<p>Intermediate </p>
+
+<p>⭐⭐⭐⭐⭐</p>
+
+<button onclick="startCourse('ml')">
+
+Start Course
+
+</button>
+
+</div>
+<div class="course-card intermediate">
+
+<div class="icon">📊</div>
+
+<h2>Data Science</h2>
+
+<p>Intermediate </p>
+
+<p>⭐⭐⭐⭐</p>
+
+<button onclick="startCourse('datascience')">
+
+Start Course
+
+</button>
+
+</div>
+
+<div class="course-card advanced">
+
+<div class="icon">🧠</div>
+
+<h2>Artificial Intelligence</h2>
+
+<p>Advanced </p>
+
+<p>⭐⭐⭐⭐⭐</p>
+
+<button onclick="startCourse('ai')">
+
+Start Course
+
+</button>
+
+</div>
+
+<div class="course-card advanced">
+
+<div class="icon">⚛️</div>
+
+<h2>Quantum Computing</h2>
+
+<p>Advanced </p>
+
+<p>⭐⭐⭐⭐</p>
+
+<button onclick="startCourse('quantum')">
+
+Start Course
+
+</button>
+
+</div>
+
+</div>
+
+<hr style="margin:60px 0;">
+<div class="container">
+
+  <h1>Course Learning Page</h1>
+
+  <!-- VIDEO -->
+  <div id="videoContainer"></div>
+
+  <!-- QUIZ -->
+  <div id="quizContainer"></div>
+
+  <div id="quizContainer"></div>
+
+<button id="certBtn" style="display:none;" onclick="generateCertificate()">
+  🎓 Download Certificate
+</button>
+</div>
+</div>
+
+
+<script>
+
+const token = localStorage.getItem("token");
+
+if(!token){
+
+window.location.href="login.html";
+
+}
+
+function logout(){
+
+localStorage.clear();
+
+window.location.href="login.html";
+
+}
+
+function searchCourses(){
+
+const input=document.getElementById("searchInput").value.toLowerCase();
+
+const cards=document.querySelectorAll(".course-card");
+
+cards.forEach(card=>{
+
+const title=card.querySelector("h2").innerText.toLowerCase();
+
+card.style.display=title.includes(input)?"block":"none";
+
+});
+
+}
+
+function filterCourses(level){
+
+const cards=document.querySelectorAll(".course-card");
+
+cards.forEach(card=>{
+
+if(level==="all"){
+
+card.style.display="block";
+
+}
+
+else{
+
+card.style.display=card.classList.contains(level)?"block":"none";
+
+}
+
+});
+}
+<button id="certBtn"
+        onclick="generateCertificate()"
+        style="display:none;">
+    🎓 Download Certificate
+</button>
+
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+
+</html>

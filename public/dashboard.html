@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+<div class="logo">
+
+🎓 LearnHub
+
+</div>
+
+<ul>
+
+<li><a href="index.html">Home</a></li>
+
+<li><a href="courses.html">Courses</a></li>
+
+<li><a href="progress.html">Progress</a></li>
+
+<li><a href="#" onclick="logout()">Logout</a></li>
+
+</ul>
+
+</nav>
+
+<!-- ================= DASHBOARD ================= -->
+
+<div class="container">
+
+<h1 id="welcome">
+Welcome Student 👋
+</h1>
+
+<p class="subtitle">
+
+Continue your learning journey.
+
+</p>
+
+<!-- ================= STATS ================= -->
+
+<div class="stats">
+
+<div class="stat-box">
+
+<h2>6</h2>
+
+<p>Courses</p>
+
+</div>
+
+<div class="stat-box">
+
+<h2>2</h2>
+
+<p>Completed</p>
+
+</div>
+
+<div class="stat-box">
+
+<h2>4</h2>
+
+<p>In Progress</p>
+
+</div>
+
+<div class="stat-box">
+
+<h2>82%</h2>
+
+<p>Average Score</p>
+
+</div>
+
+</div>
+
+<br><br>
+
+<!-- ================= PROGRESS ================= -->
+
+<h2>
+
+Course Progress
+
+</h2>
+
+<hr>
+
+<br>
+
+<div class="progress-card">
+
+<h3>📱 Mobile App Development</h3>
+
+<p><span id="mobileP">0</span>%</p>
+
+<progress id="mobileProgress" value="0" max="100"></progress>
+
+</div>
+
+<div class="progress-card">
+
+<h3>☁ AWS Cloud</h3>
+
+<p><span id="awsP">0</span>%</p>
+
+<progress id="awsProgress" value="0" max="100"></progress>
+
+</div>
+
+<div class="progress-card">
+
+<h3>⚛ Quantum Computing</h3>
+
+<p><span id="quantumP">0</span>%</p>
+
+<progress id="quantumProgress" value="0" max="100"></progress>
+
+</div>
+
+<div class="progress-card">
+
+<h3>🧠 Artificial Intelligence</h3>
+
+<p><span id="aiP">0</span>%</p>
+
+<progress id="aiProgress" value="0" max="100"></progress>
+
+</div>
+
+<div class="progress-card">
+
+<h3>🤖 Machine Learning</h3>
+
+<p><span id="mlP">0</span>%</p>
+
+<progress id="mlProgress" value="0" max="100"></progress>
+
+</div>
+
+<div class="progress-card">
+
+<h3>📊 Data Science</h3>
+
+<p><span id="datascienceP">0</span>%</p>
+
+<progress id="datascienceProgress" value="0" max="100"></progress>
+
+</div>
+
+<br>
+
+<div style="text-align:center;">
+
+<a href="courses.html">
+
+<button>
+
+📚 Continue Learning
+
+</button>
+
+</a>
+
+<a href="progress.html">
+
+<button>
+
+📈 View Progress
+
+</button>
+
+</a>
+
+</div>
+
+<br><br>
+
+<button
+id="certBtn"
+style="display:none;margin:auto;"
+onclick="generateCertificate()">
+
+🎓 Download Certificate
+
+</button>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+
+const token=localStorage.getItem("token");
+
+if(!token){
+
+window.location.href="login.html";
+
+}
+
+const name=localStorage.getItem("name");
+
+if(name){
+
+document.getElementById("welcome").innerHTML="Welcome "+name+" 👋";
+
+}
+
+if(typeof updateProgressUI==="function"){
+
+updateProgressUI();
+
+}
+
+function logout(){
+
+localStorage.clear();
+
+window.location.href="login.html";
+
+}
+
+</script>
+<script>
+const studentName = localStorage.getItem("studentName");
+
+if(studentName){
+    document.getElementById("welcome").innerHTML =
+        `Welcome ${studentName} 👋`;
+}
+</script>
+
+</body>
+
+</html>

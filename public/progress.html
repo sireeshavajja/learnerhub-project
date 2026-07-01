@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Learning Progress | LearnHub</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+<div class="logo">
+🎓 LearnHub
+</div>
+
+<ul>
+
+<li><a href="index.html">Home</a></li>
+
+<li><a href="courses.html">Courses</a></li>
+
+<li><a href="dashboard.html">Dashboard</a></li>
+
+<li><a href="#" onclick="logout()">Logout</a></li>
+
+</ul>
+
+</nav>
+
+<div class="container">
+
+<h1 class="section-title">
+📊 Learning Progress
+</h1>
+
+<p class="subtitle">
+
+Track your completed courses and overall performance.
+
+</p>
+
+<!-- SUMMARY -->
+
+<div class="stats">
+
+<div class="stat-box">
+<h2 id="completedCourses">0</h2>
+<p>Completed</p>
+</div>
+
+<div class="stat-box">
+<h2 id="pendingCourses">6</h2>
+<p>Pending</p>
+</div>
+
+<div class="stat-box">
+<h2 id="averageScore">0%</h2>
+<p>Average Score</p>
+</div>
+
+<div class="stat-box">
+<h2>6</h2>
+<p>Total Courses</p>
+</div>
+
+</div>
+
+<br><br>
+
+<!-- PROGRESS -->
+
+<div class="progress-card">
+
+<h3>📱 Mobile App Development</h3>
+
+<p><span id="mobileP">0</span>% Completed</p>
+
+<progress id="mobileProgress" value="0" max="100"></progress>
+
+</div>
+
+<div class="progress-card">
+
+<h3>☁ AWS Cloud</h3>
+
+<p><span id="awsP">0</span>% Completed</p>
+
+<progress id="awsProgress" value="0" max="100"></progress>
+
+</div>
+
+<div class="progress-card">
+
+<h3>⚛ Quantum Computing</h3>
+
+<p><span id="quantumP">0</span>% Completed</p>
+
+<progress id="quantumProgress" value="0" max="100"></progress>
+
+</div>
+
+<div class="progress-card">
+
+<h3>🧠 Artificial Intelligence</h3>
+
+<p><span id="aiP">0</span>% Completed</p>
+
+<progress id="aiProgress" value="0" max="100"></progress>
+
+</div>
+
+<div class="progress-card">
+
+<h3>🤖 Machine Learning</h3>
+
+<p><span id="mlP">0</span>% Completed</p>
+
+<progress id="mlProgress" value="0" max="100"></progress>
+
+</div>
+
+<div class="progress-card">
+
+<h3>📊 Data Science</h3>
+
+<p><span id="datascienceP">0</span>% Completed</p>
+
+<progress id="datascienceProgress" value="0" max="100"></progress>
+
+</div>
+
+<br>
+
+<div style="text-align:center;">
+
+<a href="courses.html">
+
+<button>
+
+📚 Continue Learning
+
+</button>
+
+</a>
+
+<button
+id="certBtn"
+style="display:none;"
+onclick="generateCertificate()">
+
+🎓 Download Certificate
+
+</button>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+
+const token = localStorage.getItem("token");
+
+if(!token){
+
+window.location.href="login.html";
+
+}
+
+if(typeof updateProgressUI==="function"){
+
+updateProgressUI();
+
+}
+
+function logout(){
+
+localStorage.clear();
+
+window.location.href="login.html";
+
+}
+
+function updateStatistics(){
+
+const courses=[
+"mobile",
+"aws",
+"quantum",
+"ai",
+"ml",
+"datascience"
+];
+
+let completed=0;
+let total=0;
+
+courses.forEach(course=>{
+
+const score=parseInt(localStorage.getItem(course))||0;
+
+total+=score;
+
+if(score>=60){
+
+completed++;
+
+}
+
+});
+
+document.getElementById("completedCourses").innerHTML=completed;
+
+document.getElementById("pendingCourses").innerHTML=6-completed;
+
+document.getElementById("averageScore").innerHTML=Math.round(total/6)+"%";
+
+if(completed>0){
+
+document.getElementById("certBtn").style.display="inline-block";
+
+}
+
+}
+
+updateStatistics();
+
+</script>
+
+</body>
+
+</html>
